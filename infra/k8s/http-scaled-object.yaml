@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: optimistic-aryabhata-e93675277a-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-b18932-coll-69975aafceda44329f6e99b5bdae0471/ # e.g. /infallible-naveen-... optimistic-aryabhata-e93675277a/
+  scaleTargetRef:
+    name: optimistic-aryabhata-e93675277a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: optimistic-aryabhata-e93675277a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: optimistic-aryabhata-e93675277a-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: optimistic-aryabhata-e93675277a
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
